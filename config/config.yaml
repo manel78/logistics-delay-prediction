@@ -1,0 +1,48 @@
+# Config du projet
+
+paths:
+  data_raw: "data/raw/logistics_data.csv"
+  data_processed: "data/processed/"
+  models: "models/"
+  outputs: "outputs/"
+
+# Preprocessing
+preprocessing:
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+
+# Hyperparamètres (à ajuster après tests)
+models:
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+    class_weight: "balanced"
+
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    random_state: 42
+    class_weight: "balanced"
+
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+    scale_pos_weight: 2
+
+# Cross-validation
+cross_validation:
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+
+# Métriques
+metrics:
+  - accuracy
+  - precision
+  - recall
+  - f1_score
+  - roc_auc
